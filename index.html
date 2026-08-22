@@ -6,15 +6,27 @@
   <title>Agendamento - Plantão de Aconselhamento Psicológico</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b62db;
-      --accent: #f59e0b;
-      --text: #333;
-      --text-light: #666;
-      --light-bg: #f8fafc;
-      --border: #e2e8f0;
-      --success: #10b981;
-      --error: #ef4444;
+      /* ===== Identidade — Comissão de Saúde Mental ===== */
+      /* Fundos da marca */
+      --brand-blue: #0B3A4A;      /* azul profundo */
+      --brand-green: #A3B93D;     /* verde */
+      /* Cores de sobreposição (texto sobre cada fundo) */
+      --on-blue: #ABEBEB;         /* ciano sobre o azul */
+      --on-green: #243000;        /* verde escuro sobre o verde */
+
+      /* Aplicação */
+      --primary: #0B3A4A;
+      --primary-light: #14566B;   /* clareado do azul, para gradientes */
+      --primary-deep: #06212B;
+      --accent: #A3B93D;
+      --accent-dark: #8AA02F;
+
+      --text: #243000;
+      --text-light: #5C6B4F;
+      --light-bg: #F7F8F1;        /* creme suave, como o fundo do logo */
+      --border: #DCE3CE;
+      --success: #55701C;         /* verde escurecido: legível com texto branco */
+      --error: #B3261E;
       --white: #ffffff;
     }
 
@@ -57,7 +69,7 @@
     .logo-icon {
       width: 36px;
       height: 36px;
-      background: linear-gradient(135deg, var(--accent), #e08e0b);
+      background: linear-gradient(135deg, var(--success), var(--on-green));
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -85,7 +97,7 @@
     }
 
     .header-nav button:hover { background: rgba(255,255,255,0.25); }
-    .header-nav button.active { background: var(--accent); border-color: var(--accent); }
+    .header-nav button.active { background: var(--accent); border-color: var(--accent); color: var(--on-green); }
 
     /* ===== BUTTONS ===== */
     .btn {
@@ -102,12 +114,13 @@
       font-size: 0.9rem;
     }
     .btn:hover { background-color: var(--primary-light); transform: translateY(-1px); }
-    .btn-accent { background-color: var(--accent); }
-    .btn-accent:hover { background-color: #e08e0b; }
+    /* Verde da marca pede texto escuro — branco não teria contraste suficiente */
+    .btn-accent { background-color: var(--accent); color: var(--on-green); }
+    .btn-accent:hover { background-color: var(--accent-dark); color: var(--on-green); }
     .btn-success { background-color: var(--success); }
-    .btn-success:hover { background-color: #059669; }
+    .btn-success:hover { background-color: #445B14; }
     .btn-danger { background-color: var(--error); }
-    .btn-danger:hover { background-color: #dc2626; }
+    .btn-danger:hover { background-color: #8F1E17; }
     .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
     .btn-outline:hover { background: var(--primary); color: white; }
     .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
@@ -126,7 +139,7 @@
       text-align: center;
     }
     .schedule-hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .schedule-hero p { opacity: 0.9; max-width: 600px; margin: 0 auto; }
+    .schedule-hero p { color: var(--on-blue); max-width: 600px; margin: 0 auto; }
 
     .calendar-controls {
       display: flex;
@@ -185,7 +198,7 @@
       position: relative;
     }
 
-    .calendar-day.today { background: #eff6ff; }
+    .calendar-day.today { background: #EAF5F7; }
     .calendar-day.other-month { background: #f1f5f9; opacity: 0.6; }
     .calendar-day.past { opacity: 0.4; }
 
@@ -232,7 +245,7 @@
     }
 
     .slot-chip.booked {
-      background: #e2e8f0;
+      background: #DCE3CE;
       color: #94a3b8;
       cursor: default;
       text-decoration: line-through;
@@ -308,7 +321,7 @@
       padding: 1.5rem 2rem;
     }
     .modal-header h2 { font-size: 1.3rem; margin-bottom: 0.3rem; }
-    .modal-header p { opacity: 0.9; font-size: 0.9rem; }
+    .modal-header p { color: var(--on-blue); font-size: 0.9rem; }
 
     .modal-body { padding: 2rem; overflow-y: auto; flex: 1; }
     .modal-footer {
@@ -367,7 +380,7 @@
     }
 
     .booking-summary {
-      background: #eff6ff;
+      background: #EAF5F7;
       border: 2px solid var(--primary-light);
       border-radius: 12px;
       padding: 1.2rem;
@@ -468,7 +481,7 @@
     .dashboard-tab.active {
       color: var(--primary);
       border-color: var(--primary);
-      background: #eff6ff;
+      background: #EAF5F7;
     }
 
     .tab-panel { display: none; }
@@ -524,7 +537,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .slots-table tr:hover { background: #f8fafc; }
+    .slots-table tr:hover { background: #F7F8F1; }
 
     .status-tag {
       display: inline-block;
@@ -535,8 +548,8 @@
     }
 
     .status-tag.available { background: #d1fae5; color: #065f46; }
-    .status-tag.booked { background: #dbeafe; color: #1e40af; }
-    .status-tag.completed { background: #e2e8f0; color: #475569; }
+    .status-tag.booked { background: #CFE7EB; color: #0B3A4A; }
+    .status-tag.completed { background: #DCE3CE; color: #475569; }
     .status-tag.cancelled { background: #fee2e2; color: #991b1b; }
 
     /* Booking Cards */
@@ -670,7 +683,7 @@
 
     .toast.success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
     .toast.error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .toast.info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .toast.info { background: #CFE7EB; color: #0B3A4A; border: 1px solid #93c5fd; }
 
     @keyframes slideIn {
       from { transform: translateX(100%); opacity: 0; }
@@ -792,7 +805,7 @@
       cursor: pointer;
       font-size: 0.75rem;
     }
-    .mobile-nav button.active { background: var(--accent); border-color: var(--accent); }
+    .mobile-nav button.active { background: var(--accent); border-color: var(--accent); color: var(--on-green); }
 
     /* Recurring slot */
     .recurring-options {
@@ -1015,7 +1028,7 @@
       <div class="header-nav">
         <button class="active" onclick="showView('patient')">Agendar Consulta</button>
         <button onclick="showView('professional')">Área do Profissional</button>
-        <button onclick="showView('admin')" style="background: rgba(245,158,11,0.3); border-color: var(--accent);">Admin</button>
+        <button onclick="showView('admin')" style="background: rgba(163,185,61,0.28); border-color: var(--accent);">Admin</button>
         <span id="apiStatus" style="font-size: 0.7rem; padding: 0.3rem 0.6rem; border-radius: 12px; cursor: pointer;" onclick="syncFromApi().then(() => { const v = document.querySelector('.view.active'); if(v && v.id==='view-patient') renderCalendar(); else if(v && v.id==='view-dashboard') renderDashboard(); else if(v && v.id==='view-admin-dashboard') renderAdminDashboard(); })" title="Clique para sincronizar"></span>
       </div>
     </div>
@@ -1089,7 +1102,7 @@
         </div>
 
         <!-- Contato -->
-        <div style="text-align: center; padding: 1.5rem; background: #f0f4ff; border-radius: 10px; margin-bottom: 2rem;">
+        <div style="text-align: center; padding: 1.5rem; background: #EAF5F7; border-radius: 10px; margin-bottom: 2rem;">
           <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.3rem;">Dúvidas? Entre em contato com a Comissão de Saúde Mental:</p>
           <a href="mailto:comissaosm@comshalom.org" style="color: var(--primary); font-weight: 600;">comissaosm@comshalom.org</a>
         </div>
@@ -1143,7 +1156,7 @@
             <h4>9. CANCELAMENTO E REMARCAÇÃO</h4>
             <p>Caso precise cancelar ou remarcar, envie um e-mail para <strong>comissaosm@comshalom.org</strong> com pelo menos 24h de antecedência, informando seu nome, a data e o horário do agendamento.</p>
 
-            <p style="margin-top:1rem; padding:0.8rem; background:#eff6ff; border-left:4px solid var(--primary); border-radius:4px; font-size:0.88rem;">Ao clicar em <strong>"Aceito e Concordo"</strong>, você declara ter lido e entendido este termo e autoriza, livremente e de forma esclarecida, o tratamento dos seus dados pessoais e de saúde conforme descrito acima.</p>
+            <p style="margin-top:1rem; padding:0.8rem; background:#EAF5F7; border-left:4px solid var(--primary); border-radius:4px; font-size:0.88rem;">Ao clicar em <strong>"Aceito e Concordo"</strong>, você declara ter lido e entendido este termo e autoriza, livremente e de forma esclarecida, o tratamento dos seus dados pessoais e de saúde conforme descrito acima.</p>
           </div>
           <div class="consent-banner-footer">
             <button class="btn btn-outline" onclick="hideConsentTerm()">Voltar</button>
@@ -1249,7 +1262,7 @@
 
       <!-- FORMULARIO DE AUTOCADASTRO -->
       <div id="selfRegisterForm" class="login-container" style="display:none;">
-        <div class="login-header" style="background: linear-gradient(135deg, var(--accent), #e08e0b);">
+        <div class="login-header" style="background: linear-gradient(135deg, var(--success), var(--on-green));">
           <h2>Cadastro de Profissional</h2>
           <p>Preencha seus dados. A coordenacao ira revisar e aprovar seu cadastro.</p>
         </div>
@@ -1424,7 +1437,7 @@
   <div id="view-admin" class="view">
     <div class="container">
       <div class="login-container">
-        <div class="login-header" style="background: linear-gradient(135deg, #92400e, var(--accent));">
+        <div class="login-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
           <h2>Painel Administrativo</h2>
           <p>Acesso restrito a coordenacao</p>
         </div>
@@ -1441,7 +1454,7 @@
             <input type="password" class="form-input" id="adminPassword" placeholder="Digite sua senha" onkeypress="if(event.key==='Enter') adminLogin()">
           </div>
           <button class="btn btn-accent" style="width:100%; margin-top: 0.5rem;" onclick="adminLogin()">Entrar</button>
-          <p style="text-align:center;margin-top:0.75rem;font-size:0.85rem;"><a href="#" onclick="event.preventDefault(); solicitarResetSenha('admin')" style="color:var(--accent);">Esqueci minha senha</a></p>
+          <p style="text-align:center;margin-top:0.75rem;font-size:0.85rem;"><a href="#" onclick="event.preventDefault(); solicitarResetSenha('admin')" style="color:var(--success);font-weight:600;">Esqueci minha senha</a></p>
           <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-light);">Primeiro acesso? Use o perfil "Super Admin" com a senha padrao.</p>
         </div>
       </div>
@@ -1452,7 +1465,7 @@
   <!-- VIEW: ADMIN DASHBOARD -->
   <!-- ============================================ -->
   <div id="view-admin-dashboard" class="view">
-    <div class="dashboard-header" style="background: linear-gradient(135deg, #92400e, var(--accent));">
+    <div class="dashboard-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
       <div class="container dashboard-header-content">
         <div class="prof-welcome">
           <h2 id="adminWelcome">Painel Administrativo</h2>
@@ -1543,7 +1556,7 @@
           <h3>Todos os Horários</h3>
 
           <!-- Criar novo horário para qualquer profissional -->
-          <div style="background:#f0f4ff;border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-bottom:1.5rem;">
+          <div style="background:#EAF5F7;border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-bottom:1.5rem;">
             <h4 style="margin:0 0 0.8rem 0;color:var(--primary);">➕ Criar horário para um profissional</h4>
             <div style="display:grid;grid-template-columns:2fr 1.2fr 0.8fr 0.8fr auto;gap:0.6rem;align-items:end;">
               <div class="form-group" style="margin:0;">
@@ -1590,9 +1603,9 @@
               <button class="btn btn-success" onclick="exportarBackup()">⬇️ Baixar Backup (.json)</button>
             </div>
 
-            <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:1.2rem;">
-              <h4 style="margin:0 0 0.5rem 0;color:#1e40af;">🔄 Reenviar Dados para o Servidor</h4>
-              <p style="font-size:0.85rem;color:#1e40af;margin-bottom:0.8rem;">Força o envio de todos os dados locais para o Google Sheets (util quando houve erro de sincronizacao).</p>
+            <div style="background:#EAF5F7;border:1px solid #B6D9DE;border-radius:10px;padding:1.2rem;">
+              <h4 style="margin:0 0 0.5rem 0;color:#0B3A4A;">🔄 Reenviar Dados para o Servidor</h4>
+              <p style="font-size:0.85rem;color:#0B3A4A;margin-bottom:0.8rem;">Força o envio de todos os dados locais para o Google Sheets (util quando houve erro de sincronizacao).</p>
               <button class="btn" style="background:#3b82f6;color:#fff;" onclick="forcarSyncTotal()">🔄 Reenviar Tudo para o Sheets</button>
             </div>
 
@@ -1603,7 +1616,7 @@
               <button class="btn" style="background:#ea580c;color:#fff;" onclick="document.getElementById('backupFileInput').click()">📂 Selecionar Arquivo de Backup</button>
             </div>
 
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1.2rem;">
+            <div style="background:#F7F8F1;border:1px solid #DCE3CE;border-radius:10px;padding:1.2rem;">
               <h4 style="margin:0 0 0.8rem 0;">📊 Status dos Dados Locais</h4>
               <div id="backupStatusDiv"></div>
             </div>
@@ -1647,7 +1660,7 @@
   <!-- ============================================ -->
   <div id="profModal" class="modal-overlay">
     <div class="modal" style="max-width: 600px;">
-      <div class="modal-header" style="background: linear-gradient(135deg, #92400e, var(--accent));">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
         <h2 id="profModalTitle">Novo Profissional</h2>
         <p>Preencha os dados do profissional</p>
       </div>
@@ -1703,7 +1716,7 @@
   <!-- ============================================ -->
   <div id="adminUserModal" class="modal-overlay">
     <div class="modal" style="max-width: 550px;">
-      <div class="modal-header" style="background: linear-gradient(135deg, #92400e, var(--accent));">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
         <h2 id="adminUserModalTitle">Novo Administrador</h2>
         <p>Preencha os dados do administrador</p>
       </div>
@@ -1741,7 +1754,7 @@
   <!-- ============================================ -->
   <div id="adminSettingsModal" class="modal-overlay">
     <div class="modal" style="max-width: 500px;">
-      <div class="modal-header" style="background: linear-gradient(135deg, #92400e, var(--accent));">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
         <h2>Minha Conta</h2>
         <p>Altere seus dados de acesso</p>
       </div>
@@ -1873,7 +1886,7 @@
   <!-- ============================================ -->
   <div id="anamnesisModal" class="modal-overlay">
     <div class="modal">
-      <div class="modal-header" style="background: linear-gradient(135deg, #92400e, var(--accent));">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
         <h2>Ficha de Pré-Anamnese</h2>
         <p id="anamnesisModalSubtitle"></p>
       </div>
@@ -1887,7 +1900,7 @@
   <!-- MODAL: Cancelamento pelo paciente -->
   <div id="patientCancelModal" class="modal-overlay">
     <div class="modal">
-      <div class="modal-header" style="background: linear-gradient(135deg, #991b1b, #ef4444);">
+      <div class="modal-header" style="background: linear-gradient(135deg, #7A1911, var(--error));">
         <h2>Cancelar agendamento</h2>
         <p id="patientCancelHeaderSubtitle">Informe o e-mail usado no agendamento. Enviaremos um código de verificação.</p>
       </div>
@@ -1987,18 +2000,18 @@
         <h3 style="margin-top:1.5rem; color:var(--primary);">X – DO FORO</h3>
         <p>O (A) VOLUNTÁRIO (A) e a COMUNIDADE elegem o foro da comarca de Fortaleza/CE, com expressa renúncia a qualquer outro, por mais privilegiado que seja, para dirimir qualquer questão emergente do presente instrumento.</p>
 
-        <div style="margin-top:2rem; padding:1rem; background:#f0f4ff; border-radius:8px; border-left:4px solid var(--primary); font-size:0.85rem;">
+        <div style="margin-top:2rem; padding:1rem; background:#EAF5F7; border-radius:8px; border-left:4px solid var(--primary); font-size:0.85rem;">
           <strong>Comunidade Católica Shalom</strong><br>
           CNPJ: 07.044.456/0100-84<br>
           Rua Maria Tomásia, nº 72, Aldeota, CEP 60.150-170, Fortaleza/CE
         </div>
 
-        <div style="height:1px; background:#e2e8f0; margin:2rem 0;"></div>
+        <div style="height:1px; background:#DCE3CE; margin:2rem 0;"></div>
         <p id="termoFimTexto" style="text-align:center; font-size:0.85rem; color:var(--text-light);">↓ Continue rolando até o final para habilitar os botões.</p>
       </div>
 
       <!-- Rodape com botoes -->
-      <div style="padding:1.5rem 2rem; border-top:1px solid #e2e8f0; background:#fafafa; flex-shrink:0;">
+      <div style="padding:1.5rem 2rem; border-top:1px solid #DCE3CE; background:#fafafa; flex-shrink:0;">
         <div id="termoScrollAviso" style="text-align:center; font-size:0.85rem; color:var(--text-light); margin-bottom:1rem;">
           ⬇️ Role o texto até o final para habilitar os botões.
         </div>
@@ -2016,7 +2029,7 @@
   <!-- ============================================ -->
   <div id="confirmationModal" class="modal-overlay">
     <div class="modal" style="max-width: 500px;">
-      <div class="modal-header" style="background: linear-gradient(135deg, var(--success), #059669);">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
         <h2>Agendamento Confirmado!</h2>
         <p>Seu atendimento foi agendado com sucesso</p>
       </div>
@@ -2059,7 +2072,7 @@
         </div>
 
         <!-- Modo 2: criar horário novo na hora -->
-        <div id="returnCreateSlotBox" style="display:none; background:#f0f4ff; border:1px solid var(--border); border-radius:8px; padding:1rem; margin-top:0.5rem;">
+        <div id="returnCreateSlotBox" style="display:none; background:#EAF5F7; border:1px solid var(--border); border-radius:8px; padding:1rem; margin-top:0.5rem;">
           <div style="font-weight:600; color:var(--primary); margin-bottom:0.5rem;">Criar novo horário</div>
           <p style="font-size:0.85rem; color:var(--text-light); margin-bottom:0.8rem;">Este horário será criado e reservado diretamente para <strong id="returnCreateSlotPatient"></strong>. Não ficará visível para outros pacientes.</p>
           <div class="form-group">
@@ -2092,7 +2105,7 @@
   <!-- ============================================ -->
   <div id="completeModal" class="modal-overlay">
     <div class="modal" style="max-width: 600px;">
-      <div class="modal-header" style="background: linear-gradient(135deg, var(--success), #059669);">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--on-green), var(--success));">
         <h2>Concluir Atendimento</h2>
         <p id="completeModalSubtitle"></p>
       </div>
@@ -3079,7 +3092,7 @@
           <p><strong>Horário:</strong> ${confirmedSlot.time} <span style="color:var(--text-light); font-size:0.85rem;">(horário de Brasília)</span></p>
           <p><strong>Duração:</strong> ${confirmedSlot.duration} min</p>
         </div>
-        <div style="text-align:left; background:#eff6ff; border-left:4px solid var(--primary); padding:0.8rem 1rem; border-radius:8px; margin-bottom:1rem; font-size:0.88rem; color:#1e40af;">
+        <div style="text-align:left; background:#EAF5F7; border-left:4px solid var(--primary); padding:0.8rem 1rem; border-radius:8px; margin-bottom:1rem; font-size:0.88rem; color:#0B3A4A;">
           <p style="margin-bottom:0.3rem;"><strong>📌 Como será a sessão?</strong></p>
           <p style="margin-bottom:0;">O profissional entrará em contato pelo telefone ou e-mail informado para confirmar a modalidade (online ou presencial) e, se for online, enviar o link da sessão.</p>
         </div>
@@ -3565,7 +3578,7 @@
           <div class="stat-label">Agendamentos Ativos</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--accent);">${futureSlots.length}</div>
+          <div class="stat-value" style="color: var(--success);">${futureSlots.length}</div>
           <div class="stat-label">Total de Horarios</div>
         </div>
         <div class="stat-card">
@@ -4477,7 +4490,7 @@
     function _renderListaCancelamento(items) {
       const box = document.getElementById('patientCancelResults');
       if (!items || items.length === 0) {
-        box.innerHTML = '<div style="background:#f0f4ff;padding:1rem;border-radius:8px;font-size:0.9rem;">Nenhum agendamento futuro encontrado para este e-mail.</div>';
+        box.innerHTML = '<div style="background:#EAF5F7;padding:1rem;border-radius:8px;font-size:0.9rem;">Nenhum agendamento futuro encontrado para este e-mail.</div>';
         return;
       }
       const now = new Date();
@@ -4674,7 +4687,7 @@
         </div>
 
         ${booking.nextStep ? `
-        <div style="margin-top: 1.5rem; padding: 1.2rem; background: #eff6ff; border: 2px solid var(--primary-light); border-radius: 12px;">
+        <div style="margin-top: 1.5rem; padding: 1.2rem; background: #EAF5F7; border: 2px solid var(--primary-light); border-radius: 12px;">
           <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Desfecho da Sessão</h4>
           <div class="anamnesis-field"><label>Próximo passo:</label><p><strong>${esc(getNextStepLabel(booking.nextStep))}</strong></p></div>
           ${booking.patientMessage ? `<div class="anamnesis-field"><label>Mensagem ao paciente:</label><p>${esc(booking.patientMessage)}</p></div>` : ''}
@@ -4922,7 +4935,7 @@
           <div class="stat-label">Casos Ativos</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--accent);">${casesNeedingFollowUp.length}</div>
+          <div class="stat-value" style="color: var(--success);">${casesNeedingFollowUp.length}</div>
           <div class="stat-label">Aguardando Follow-up</div>
         </div>
         <div class="stat-card">
@@ -5357,9 +5370,9 @@
       div.innerHTML = `
         <table style="width:100%;font-size:0.88rem;border-collapse:collapse;">
           <tr><td style="padding:4px 8px;">👩‍⚕️ Profissionais</td><td style="padding:4px 8px;font-weight:600;">${profs.length}</td></tr>
-          <tr style="background:#f8fafc;"><td style="padding:4px 8px;">📅 Horários</td><td style="padding:4px 8px;font-weight:600;">${slots.length}</td></tr>
+          <tr style="background:#F7F8F1;"><td style="padding:4px 8px;">📅 Horários</td><td style="padding:4px 8px;font-weight:600;">${slots.length}</td></tr>
           <tr><td style="padding:4px 8px;">📋 Agendamentos</td><td style="padding:4px 8px;font-weight:600;">${bookings.length}</td></tr>
-          <tr style="background:#f8fafc;"><td style="padding:4px 8px;">🔑 Administradores</td><td style="padding:4px 8px;font-weight:600;">${admins.length}</td></tr>
+          <tr style="background:#F7F8F1;"><td style="padding:4px 8px;">🔑 Administradores</td><td style="padding:4px 8px;font-weight:600;">${admins.length}</td></tr>
         </table>
         <p style="font-size:0.78rem;color:var(--text-light);margin-top:0.5rem;">Dados armazenados neste dispositivo (localStorage)</p>
       `;
@@ -5626,7 +5639,7 @@
           <div class="stat-label">Agendamentos Ativos</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--accent);">${futureSlots.length}</div>
+          <div class="stat-value" style="color: var(--success);">${futureSlots.length}</div>
           <div class="stat-label">Horarios Futuros</div>
         </div>
         <div class="stat-card">
@@ -6379,7 +6392,7 @@
         const mustChange = a.mustChangePassword ? ' <span title="Senha temporária - precisa ser trocada" style="font-size:0.75rem;color:#d97706;">⚠</span>' : '';
 
         html += `<tr>
-          <td><strong>${esc(a.name)}</strong>${mustChange} ${isSelf ? '<span style="font-size:0.75rem; color: var(--accent);">(você)</span>' : ''}</td>
+          <td><strong>${esc(a.name)}</strong>${mustChange} ${isSelf ? '<span style="font-size:0.75rem; color: var(--success);">(você)</span>' : ''}</td>
           <td style="font-size: 0.85rem;">${esc(a.email)}</td>
           <td>${roleLabel}</td>
           <td>
