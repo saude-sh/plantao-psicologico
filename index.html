@@ -4128,18 +4128,10 @@
           showToast('E-mail de encaminhamento enviado para FC e Secretaria.', 'info');
         }
 
-        // Envia formulário de avaliação apenas em casos encerrados de forma não-urgente
-        // (Via A = resolvido, Via B = psicoterapia). Em urgência/psiquiatria, evita mandar
-        // avaliação porque o fluxo de cuidado ainda está ativo.
-        if (booking && (step === 'resolved' || step === 'therapy')) {
-          sendEmailNotification('notifyPatientEvaluation', {
-            patientName: booking.patientName,
-            patientEmail: booking.patientEmail,
-            patientPhone: booking.patientPhone,
-            profName: loggedProfessional ? loggedProfessional.name : ''
-          });
-          // Mostra botao de WhatsApp para o profissional
-          showAvaliacaoWhatsApp(booking);
+        // Atendimento encerrado (qualquer desfecho que nao seja retorno):
+        // envia o formulario de avaliacao para a pessoa atendida.
+        if (booking) {
+          enviarAvaliacaoPaciente(booking.id);
         }
       }
 
@@ -4149,7 +4141,63 @@
     // ===== AVALIACAO DO SERVICO =====
     const AVALIACAO_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScoyQ7g7omYgvG3TCafnUqtTBeMCjuByPqx804pZNNrAC86fw/viewform?usp=header';
 
-    function showAvaliacaoWhatsApp(booking) {
+    // Desfechos que NAO disparam o formulario de avaliacao.
+    // 'return' fica de fora porque o ciclo de atendimento continua: a avaliacao
+    // e enviada quando a ultima sessao for concluida com um desfecho final.
+    const AVALIACAO_DESFECHOS_EXCLUIDOS = ['return'];
+
+    /**
+     * Envia o e-mail com o formulario de avaliacao para a pessoa atendida e
+     * registra a data do envio no agendamento (evita envio duplicado).
+     * @param {string} bookingId - ID do agendamento concluido
+     * @param {boolean} [forcar] - true em reenvio manual: ignora o registro anterior
+     */
+    async function enviarAvaliacaoPaciente(bookingId, forcar) {
+      const booking = (getData(STORAGE_KEYS.bookings) || []).find(b => b.id === bookingId);
+      if (!booking) return;
+
+      if (AVALIACAO_DESFECHOS_EXCLUIDOS.indexOf(booking.nextStep) !== -1) return;
+
+      if (booking.avaliacaoEnviadaEm && !forcar) {
+        showToast('A avaliação já havia sido enviada para este atendimento.', 'info');
+        showAvaliacaoWhatsApp(booking, true);
+        return;
+      }
+
+      if (!booking.patientEmail) {
+        showToast('Paciente sem e-mail cadastrado. Envie a avaliação pelo WhatsApp.', 'error');
+        showAvaliacaoWhatsApp(booking, false);
+        return;
+      }
+
+      const res = await sendEmailNotification('notifyPatientEvaluation', {
+        bookingId: booking.id,
+        patientName: booking.patientName,
+        patientEmail: booking.patientEmail,
+        patientPhone: booking.patientPhone,
+        profName: loggedProfessional ? loggedProfessional.name : ''
+      });
+
+      const enviado = !!(res && res.ok);
+
+      if (enviado) {
+        const agora = new Date().toISOString();
+        const atualizados = (getData(STORAGE_KEYS.bookings) || []).map(b =>
+          b.id === booking.id ? { ...b, avaliacaoEnviadaEm: agora } : b
+        );
+        setData(STORAGE_KEYS.bookings, atualizados);
+        booking.avaliacaoEnviadaEm = agora;
+        showToast('Formulário de avaliação enviado para ' + booking.patientEmail, 'success');
+      } else {
+        showToast('Não foi possível enviar o e-mail de avaliação. Use o WhatsApp ou reenvie pelo Histórico.', 'error');
+      }
+
+      showAvaliacaoWhatsApp(booking, enviado);
+
+      if (loggedProfessional && document.getElementById('historyList')) renderHistoryList();
+    }
+
+    function showAvaliacaoWhatsApp(booking, emailEnviado) {
       const firstName = booking.patientName ? booking.patientName.split(' ')[0] : 'paciente';
       const rawPhone = (booking.patientPhone || '').trim();
       const digits = rawPhone.replace(/\D/g, '');
@@ -4166,7 +4214,9 @@
         <div style="text-align:center; padding: 0.5rem 0;">
           <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅</div>
           <p style="font-weight:600; font-size:1.05rem; margin-bottom:0.5rem;">Sessão concluída!</p>
-          <p style="color:var(--text-light); font-size:0.9rem; margin-bottom:1.5rem;">Um e-mail com o formulário de avaliação foi enviado automaticamente para <strong>${booking.patientEmail}</strong>.</p>
+          ${emailEnviado
+            ? `<p style="color:var(--text-light); font-size:0.9rem; margin-bottom:1.5rem;">Um e-mail com o formulário de avaliação foi enviado automaticamente para <strong>${esc(booking.patientEmail || '')}</strong>.</p>`
+            : `<p style="color:var(--error); font-size:0.9rem; margin-bottom:1.5rem;">O e-mail de avaliação <strong>não pôde ser enviado</strong>${booking.patientEmail ? ` para <strong>${esc(booking.patientEmail)}</strong>` : ' (paciente sem e-mail cadastrado)'}. Envie pelo WhatsApp abaixo ou reenvie depois pelo Histórico.</p>`}
           <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:1rem; margin-bottom:1.5rem;">
             <p style="font-size:0.85rem; color:#166534; margin-bottom:0.8rem;">📱 Você também pode enviar pelo WhatsApp:</p>
             <a href="${waUrl}" target="_blank" onclick="closeDynamicModal()" style="display:inline-block; background:#25d366; color:white; text-decoration:none; padding:0.7rem 1.5rem; border-radius:8px; font-weight:600; font-size:0.95rem;">
@@ -4740,10 +4790,12 @@
               <div class="booking-card-detail"><strong>Data:</strong> ${slot ? formatDateBR(slot.date) : '?'}</div>
               <div class="booking-card-detail"><strong>Horário:</strong> ${slot ? esc(slot.time) : '?'}</div>
               <div class="booking-card-detail"><strong>Tipo:</strong> ${typeLblHist}</div>
+              ${booking.avaliacaoEnviadaEm ? `<div class="booking-card-detail"><strong>Avaliação enviada:</strong> ${new Date(booking.avaliacaoEnviadaEm).toLocaleDateString('pt-BR')}</div>` : ''}
             </div>
             <div class="booking-card-actions">
               <button class="btn btn-sm btn-accent" onclick="viewAnamnesis('${esc(booking.id)}')">Ver Anamnese</button>
               ${booking.status === 'completed' && booking.nextStep !== 'resolved' ? `<button class="btn btn-sm" onclick="openReturnModal('${esc(booking.id)}')">Agendar Retorno</button>` : ''}
+              ${booking.status === 'completed' && booking.nextStep && booking.nextStep !== 'return' ? `<button class="btn btn-sm" onclick="enviarAvaliacaoPaciente('${esc(booking.id)}', true)">${booking.avaliacaoEnviadaEm ? 'Reenviar Avaliação' : 'Enviar Avaliação'}</button>` : ''}
               ${booking.nextStep ? `<span class="status-tag ${booking.nextStep === 'resolved' ? 'available' : booking.nextStep === 'urgency' ? 'cancelled' : 'booked'}" style="margin-left: 0.3rem;">${esc(getNextStepLabel(booking.nextStep))}</span>` : ''}
             </div>
           </div>`;
