@@ -6133,7 +6133,10 @@
       const profSel = document.getElementById('adminNewSlotProf');
       if (profSel) {
         const current = profSel.value;
-        const aprovados = profs.filter(p => (p.status || 'aprovado') === 'aprovado')
+        // Aprovação pelo painel grava 'ativo'; registros antigos usam 'aprovado'
+        // ou vêm sem status. Exclui só quem não pode atender.
+        const bloqueados = ['pendente', 'rejeitado', 'recusado', 'inativo', 'arquivado'];
+        const aprovados = profs.filter(p => !bloqueados.includes(String(p.status || '').trim().toLowerCase()))
           .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
         profSel.innerHTML = '<option value="">-- Selecione --</option>' +
           aprovados.map(p => `<option value="${esc(p.id)}">${esc(p.name)}${p.specialty ? ' (' + esc(p.specialty) + ')' : ''}</option>`).join('');
